@@ -1,0 +1,70 @@
+[package]
+name = "trackrecord-sensor"
+version = "0.1.0"
+edition = "2021"
+description = "High-frequency inertial sensor capture for mobile devices"
+license = "MIT"
+rust-version = "1.75"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "lib"]
+name = "trackrecord_sensor"
+
+[features]
+default = []
+ios17 = []  # Enable iOS 17+ APIs (headphone motion)
+
+[dependencies]
+# Core
+thiserror = "1.0"
+crossbeam-channel = "0.5"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+rmp-serde = "1.3"  # MessagePack
+
+# Compression
+lz4_flex = "0.11"
+
+# Hashing
+crc32fast = "1.4"
+
+# FFI
+uniffi = { version = "0.28", features = ["cli"] }
+
+# Logging
+tracing = "0.1"
+
+# Time
+once_cell = "1.19"
+
+[target.'cfg(target_os = "android")'.dependencies]
+ndk = "0.9"
+ndk-sys = "0.6"
+jni = "0.21"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = "0.5"
+objc2-foundation = "0.2"
+objc2-core-motion = "0.2"
+block2 = "0.5"
+
+[dev-dependencies]
+proptest = "1.4"
+criterion = "0.5"
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+
+# [[bench]]
+# name = "ingest"
+# harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

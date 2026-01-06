@@ -1,0 +1,13 @@
+// Track Record Sensor Library - UniFFI Interface Definition
+//
+// This library uses proc-macro based exports for most types.
+// The UDL file defines the namespace and any types that need explicit declaration.
+
+namespace trackrecord_sensor {
+    // All functions and types are exported via proc-macros in Rust code:
+    // - #[uniffi::export] for functions and impl blocks
+    // - #[derive(uniffi::Record)] for structs
+    // - #[derive(uniffi::Enum)] for enums
+    // - #[derive(uniffi::Error)] for error types
+    // - #[uniffi::export(callback_interface)] for callback traits
+};

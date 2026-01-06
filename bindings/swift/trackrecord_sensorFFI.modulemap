@@ -1,0 +1,4 @@
+module trackrecord_sensorFFI {
+    header "trackrecord_sensorFFI.h"
+    export *
+}
